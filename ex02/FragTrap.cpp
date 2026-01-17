@@ -1,7 +1,6 @@
 #include "FragTrap.hpp"
-#include <iostream>
 
-// Default constructor
+
 FragTrap::FragTrap() : ClapTrap()
 {
 	this->hitpoints = 100;
@@ -10,7 +9,6 @@ FragTrap::FragTrap() : ClapTrap()
 	std::cout << "FragTrap default constructor called" << std::endl;
 }
 
-// Parametric constructor
 FragTrap::FragTrap(const std::string& name) : ClapTrap(name)
 {
 	this->hitpoints = 100;
@@ -19,20 +17,17 @@ FragTrap::FragTrap(const std::string& name) : ClapTrap(name)
 	std::cout << "FragTrap " << this->name << " is ready for battle!" << std::endl;
 }
 
-// Copy constructor
 FragTrap::FragTrap(const FragTrap& other) : ClapTrap(other)
 {
 	std::cout << "FragTrap copy constructor called" << std::endl;
 	*this = other;
 }
 
-// Destructor
 FragTrap::~FragTrap()
 {
 	std::cout << "FragTrap " << this->name << " has been dismantled!" << std::endl;
 }
 
-// Assignment operator
 FragTrap& FragTrap::operator=(const FragTrap& other)
 {
 	std::cout << "FragTrap assignment operator called" << std::endl;
@@ -43,7 +38,6 @@ FragTrap& FragTrap::operator=(const FragTrap& other)
 	return *this;
 }
 
-// Special ability
 void FragTrap::highFivesGuys(void)
 {
 	if (this->hitpoints == 0)

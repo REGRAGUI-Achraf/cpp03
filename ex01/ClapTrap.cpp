@@ -1,0 +1,95 @@
+#include "ClapTrap.hpp"
+
+
+ClapTrap::ClapTrap() : name("Default"), hitpoints(10), energypoints(10), attackdamage(0) 
+{
+	std::cout << "ClapTrap default constructor called" << std::endl;
+}
+
+ClapTrap::ClapTrap(const std::string& name) : name(name), hitpoints(10), energypoints(10), attackdamage(0) 
+{
+	std::cout << "ClapTrap " << name << " has been created!" << std::endl;
+}
+
+ClapTrap::ClapTrap(const ClapTrap& other) 
+{
+	std::cout << "ClapTrap copy constructor called" << std::endl;
+	*this = other;
+}
+
+ClapTrap::~ClapTrap() 
+{
+	std::cout << "ClapTrap " << name << " has been destroyed!" << std::endl;
+}
+
+ClapTrap& ClapTrap::operator=(const ClapTrap& other) 
+{
+	std::cout << "ClapTrap assignment operator called" << std::endl;
+	if (this != &other) 
+    {
+		name = other.name;
+		hitpoints = other.hitpoints;
+		energypoints = other.energypoints;
+		attackdamage = other.attackdamage;
+	}
+	return *this;
+}
+
+void ClapTrap::attack(const std::string& target) 
+{
+	if (energypoints == 0) 
+    {
+		std::cout << "ClapTrap " << name << " has no energy points left and cannot attack!" << std::endl;
+		return;
+	}
+	if (hitpoints == 0) 
+    {
+		std::cout << "ClapTrap " << name << " has no hit points left and cannot attack!" << std::endl;
+		return;
+	}
+	
+	energypoints--;
+	std::cout << "ClapTrap " << name << " attacks " << target 
+			  << ", causing " << attackdamage << " points of damage!" << std::endl;
+}
+
+void ClapTrap::takeDamage(unsigned int amount) 
+{
+	if (hitpoints == 0) 
+    {
+		std::cout << "ClapTrap " << name << " is already destroyed!" << std::endl;
+		return;
+	}
+	
+	if (amount >= hitpoints) 
+    {
+		hitpoints = 0;
+		std::cout << "ClapTrap " << name << " takes " << amount 
+				  << " points of damage and is destroyed!" << std::endl;
+	} 
+    else 
+    {
+		hitpoints -= amount;
+		std::cout << "ClapTrap " << name << " takes " << amount 
+				  << " points of damage! (" << hitpoints << " HP remaining)" << std::endl;
+	}
+}
+
+void ClapTrap::beRepaired(unsigned int amount) 
+{
+	if (energypoints == 0) 
+    {
+		std::cout << "ClapTrap " << name << " has no energy points left and cannot be repaired!" << std::endl;
+		return;
+	}
+	if (hitpoints == 0) 
+    {
+		std::cout << "ClapTrap " << name << " has no hit points left and cannot be repaired!" << std::endl;
+		return;
+	}
+	
+	energypoints--;
+	hitpoints += amount;
+	std::cout << "ClapTrap " << name << " is repaired for " << amount 
+			  << " points! (" << hitpoints << " HP now)" << std::endl;
+}

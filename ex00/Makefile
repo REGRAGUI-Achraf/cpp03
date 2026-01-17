@@ -1,43 +1,27 @@
-# Compiler and flags
+
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
-# Target executable
 NAME = claptrap
 
-# Source files
-SRCS = main.cpp \
-       ClapTrap.cpp
-
-# Object files
+SRCS = main.cpp ClapTrap.cpp
 OBJS = $(SRCS:.cpp=.o)
 
-# Header files
 HEADERS = ClapTrap.hpp
 
-# Colors for output
-GREEN = \033[0;32m
-RED = \033[0;31m
-NC = \033[0m # No Color
-
-# Rules
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	@$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
-	@echo "$(GREEN)✓ $(NAME) compiled successfully!$(NC)"
+	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 
 %.o: %.cpp $(HEADERS)
-	@$(CXX) $(CXXFLAGS) -c $< -o $@
-	@echo "$(GREEN)✓ Compiled: $<$(NC)"
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	@rm -f $(OBJS)
-	@echo "$(RED)✗ Object files removed$(NC)"
+	rm -f $(OBJS)
 
 fclean: clean
-	@rm -f $(NAME)
-	@echo "$(RED)✗ Executable removed$(NC)"
+	rm -f $(NAME)
 
 re: fclean all
 

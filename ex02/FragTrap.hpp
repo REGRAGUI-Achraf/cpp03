@@ -3,21 +3,16 @@
 
 #include "ClapTrap.hpp"
 
-class FragTrap : private ClapTrap
+class FragTrap : public ClapTrap
 {
 public:
-	// Constructors
 	FragTrap();
 	FragTrap(const std::string& name);
 	FragTrap(const FragTrap& other);
 	
-	// Destructor
 	~FragTrap();
 	
-	// Assignment operator
 	FragTrap& operator=(const FragTrap& other);
-	
-	// Special ability
 	void highFivesGuys(void);
 };
 
